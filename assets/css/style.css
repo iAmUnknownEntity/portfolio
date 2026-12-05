@@ -1889,3 +1889,83 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-text { max-width: 700px; }
 
 }
+
+
+/*-----------------------------------*\
+  #PORTFOLIO DECK VIEWER
+\*-----------------------------------*/
+
+.deck-stage { margin-bottom: 20px; }
+
+.deck-stage img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--jet);
+  box-shadow: var(--shadow-2);
+}
+
+.deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.deck-btn,
+.deck-download {
+  position: relative;
+  z-index: 1;
+  background: var(--border-gradient-onyx);
+  color: var(--orange-yellow-crayola);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+  transition: var(--transition-1);
+}
+
+.deck-btn::before,
+.deck-download::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--eerie-black-1);
+  z-index: -1;
+  transition: var(--transition-1);
+}
+
+.deck-btn:hover::before,
+.deck-btn:focus-visible::before,
+.deck-download:hover::before,
+.deck-download:focus-visible::before { background: var(--bg-gradient-yellow-2); }
+
+.deck-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.deck-count {
+  min-width: 64px;
+  text-align: center;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+}
+
+.deck-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  padding: 12px 18px;
+  font-size: var(--fs-6);
+}
+
+.contact-details a {
+  display: inline;
+  color: var(--orange-yellow-crayola);
+}

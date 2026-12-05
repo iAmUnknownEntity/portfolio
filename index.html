@@ -77,7 +77,7 @@
               <div class="contact-info">
                 <p class="contact-title">Phone</p>
 
-                <a href="tel:+12133522795" class="contact-link">+44 783 7923 216</a>
+                <a href="tel:+447837923216" class="contact-link">+44 783 7923 216</a>
               </div>
             </li>
 
@@ -89,7 +89,7 @@
               <div class="contact-info">
                 <p class="contact-title">Birthday</p>
 
-                <time datetime="1982-06-23">May 18, 1991</time>
+                <time datetime="1991-05-18">May 18, 1991</time>
               </div>
             </li>
 
@@ -137,6 +137,10 @@
           <ul class="navbar-list">
             <li class="navbar-item">
               <button class="navbar-link active" data-nav-link>About</button>
+            </li>
+
+            <li class="navbar-item">
+              <button class="navbar-link" data-nav-link>Portfolio</button>
             </li>
 
             <!-- <li class="navbar-item">
@@ -670,6 +674,45 @@
         </article> -->
 
         <!--
+        - #PORTFOLIO
+      -->
+
+        <article class="portfolio" data-page="portfolio">
+          <header>
+            <h2 class="h2 article-title">Portfolio</h2>
+          </header>
+
+          <section class="about-text">
+            <p>
+              A short pack on the services I provide, how I work remotely and results from a client profile. Flick through it below, or download the PDF.
+            </p>
+          </section>
+
+          <section class="deck" data-deck>
+            <figure class="deck-stage">
+              <img src="./assets/portfolio/slide-01.jpg" alt="Cover: Alec Dannmayr, freelance portfolio" width="1600" height="900" data-deck-img />
+            </figure>
+
+            <div class="deck-controls">
+              <button class="deck-btn" type="button" aria-label="Previous slide" data-deck-prev>
+                <ion-icon name="chevron-back"></ion-icon>
+              </button>
+
+              <p class="deck-count" data-deck-count aria-live="polite">1 / 10</p>
+
+              <button class="deck-btn" type="button" aria-label="Next slide" data-deck-next>
+                <ion-icon name="chevron-forward"></ion-icon>
+              </button>
+
+              <a class="deck-download" href="./assets/Alec-Dannmayr-Portfolio.pdf" download>
+                <ion-icon name="download-outline"></ion-icon>
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </section>
+        </article>
+
+        <!--
         - #CONTACT
       -->
 
@@ -681,7 +724,8 @@
           <section class="mapbox" data-mapbox>
             <figure>
               <iframe
-                src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=London+()&amp;t=&amp;z=11&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-0.5103%2C51.2868%2C0.3340%2C51.6919&amp;layer=mapnik"
+                title="Map of London, UK (general location)"
                 width="400"
                 height="300"
                 loading="lazy"
@@ -695,6 +739,10 @@
             <section class="about-text">
               <p>
                 Interested in growing your social media, creating better content, or getting a website or software built for your business? Drop me a line and I’d love to talk.
+              </p>
+              <p class="contact-details">
+                Email: <a href="mailto:alec.dannmayr@gmail.com">alec.dannmayr@gmail.com</a><br />
+                Phone: <a href="tel:+447837923216">+44 783 7923 216</a>
               </p>
             </section>
             <!-- <form action="#" class="form" data-form>

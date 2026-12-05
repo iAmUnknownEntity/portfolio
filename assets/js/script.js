@@ -86,3 +86,60 @@ for (let i = 0; i < navigationLinks.length; i++) {
     }
   });
 }
+
+// portfolio deck viewer
+const deckEl = document.querySelector("[data-deck]");
+
+if (deckEl) {
+  const deckSlides = [
+    ["slide-01.jpg", "Cover: Alec Dannmayr, freelance portfolio"],
+    ["slide-02.jpg", "Who I am and what I do"],
+    ["slide-03.jpg", "Strategy and management services"],
+    ["slide-04.jpg", "Creative and technical services"],
+    ["slide-05.jpg", "How the work gets done"],
+    ["slide-06.jpg", "Growth snapshot: client profile analytics"],
+    ["slide-07.jpg", "Traffic over the week"],
+    ["slide-08.jpg", "This period against the last"],
+    ["slide-09.jpg", "Where the audience is"],
+    ["slide-10.jpg", "My website"],
+  ];
+
+  const deckImg = deckEl.querySelector("[data-deck-img]");
+  const deckCount = deckEl.querySelector("[data-deck-count]");
+  const deckPrev = deckEl.querySelector("[data-deck-prev]");
+  const deckNext = deckEl.querySelector("[data-deck-next]");
+  const portfolioPage = document.querySelector('[data-page="portfolio"]');
+  let deckIndex = 0;
+
+  const deckSrc = (i) => "./assets/portfolio/" + deckSlides[i][0];
+
+  const showSlide = function (i) {
+    deckIndex = (i + deckSlides.length) % deckSlides.length;
+    deckImg.src = deckSrc(deckIndex);
+    deckImg.alt = deckSlides[deckIndex][1];
+    deckCount.textContent = deckIndex + 1 + " / " + deckSlides.length;
+
+    // preload the next slide
+    new Image().src = deckSrc((deckIndex + 1) % deckSlides.length);
+  };
+
+  deckPrev.addEventListener("click", function () { showSlide(deckIndex - 1); });
+  deckNext.addEventListener("click", function () { showSlide(deckIndex + 1); });
+
+  // arrow keys, only while the Portfolio page is showing
+  document.addEventListener("keydown", function (e) {
+    if (!portfolioPage.classList.contains("active")) return;
+    if (e.key === "ArrowLeft") showSlide(deckIndex - 1);
+    if (e.key === "ArrowRight") showSlide(deckIndex + 1);
+  });
+
+  // swipe on touch screens
+  let touchStartX = null;
+  deckImg.addEventListener("touchstart", function (e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  deckImg.addEventListener("touchend", function (e) {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) showSlide(deckIndex + (dx < 0 ? 1 : -1));
+    touchStartX = null;
+  }, { passive: true });
+}
